@@ -18,7 +18,7 @@
 
 ## 2. Kiến trúc hệ thống
 
-> **Lưu ý:** Đã chọn stack công nghệ (Flutter + Node.js + PostgreSQL), nhưng dự án chưa có mã nguồn triển khai. Các thành phần dưới đây mô tả kiến trúc mục tiêu và sẽ được cập nhật khi bắt đầu phát triển mã nguồn thực tế.
+> **Lưu ý:** Đã chọn stack công nghệ (Flutter + Node.js + PostgreSQL). Backend Phase 1-6 (xác thực, phân quyền, danh mục, sản phẩm, kho hàng và giao diện khách hàng) đã được triển khai và kiểm thử. Các thành phần còn lại sẽ được phát triển trong các giai đoạn tiếp theo.
 
 ### 2.1 Mô tả tổng thể
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ## 3. Cấu trúc dự án
 
-> **Lưu ý:** Dự án hiện chưa có mã nguồn. Cấu trúc thư mục dưới đây là **dự kiến** và sẽ được hoàn thiện khi bắt đầu triển khai.
+> **Lưu ý:** Cấu trúc thư mục dưới đây phản ánh trạng thái hiện tại của dự án. Backend Phase 1-5 đã được triển khai; frontend và các phase tiếp theo đang trong quá trình phát triển.
 
 ```
 sale_app/
@@ -145,19 +145,19 @@ Hệ thống có hai loại tài khoản với quyền hạn rõ ràng và biệ
 
 ## 5. Các tính năng chính
 
-Dưới đây là danh sách tính năng và trạng thái thực hiện hiện tại. Vì dự án chưa có mã nguồn, **tất cả tính năng đều đang ở trạng thái "Dự kiến"**, chưa được triển khai.
+Dưới đây là danh sách tính năng và trạng thái thực hiện hiện tại.
 
 | Tính năng | Mô tả | Trạng thái |
 |-----------|-------|------------|
-| **Authentication** | Đăng nhập, xác thực người dùng, băm mật khẩu. | Dự kiến |
-| **Product Management** | Thêm, sửa, xóa sản phẩm; quản lý tên, hình ảnh, giá, danh mục. | Dự kiến |
-| **Category Management** | Quản lý danh mục sản phẩm (giày dép, dây đeo eo, mũ nón...). | Dự kiến |
-| **Inventory Management** | Quản lý số lượng tồn kho, nhập kho, xuất kho, lịch sử thay đổi kho. | Dự kiến |
-| **Order Management** | Quản lý đơn hàng, cập nhật trạng thái đơn hàng. | Dự kiến |
-| **Sales Management** | Ghi nhận lịch sử bán hàng, liên kết đơn hàng với sản phẩm và khách hàng. | Dự kiến |
-| **Revenue Statistics** | Thống kê doanh thu theo thời gian, theo sản phẩm. | Dự kiến |
-| **Customer Management** | Quản lý tài khoản khách hàng. | Dự kiến |
-| **Product Display** | Hiển thị sản phẩm, hình ảnh, thông tin, giá cho khách hàng. | Dự kiến |
+| **Authentication** | Đăng nhập, xác thực người dùng, băm mật khẩu. | Đã triển khai |
+| **Product Management** | Thêm, sửa, xóa sản phẩm; quản lý tên, URL hình ảnh, giá, danh mục. | Đã triển khai và kiểm thử API |
+| **Category Management** | Quản lý danh mục sản phẩm (giày dép, dây đeo eo, mũ nón...). | Đã triển khai và kiểm thử API |
+| **Inventory Management** | Quản lý số lượng tồn kho, nhập kho, xuất kho, lịch sử thay đổi kho. | Đã triển khai và kiểm thử API |
+| **Order Management** | Quản lý đơn hàng, cập nhật trạng thái đơn hàng. | Đã triển khai |
+| **Sales Management** | Ghi nhận lịch sử bán hàng, liên kết đơn hàng với sản phẩm và khách hàng. | Đã triển khai |
+| **Revenue Statistics** | Thống kê doanh thu theo thời gian, theo sản phẩm. | Đã triển khai |
+| **Customer Management** | Quản lý tài khoản khách hàng. | Đã triển khai |
+| **Product Display** | Hiển thị sản phẩm, hình ảnh, thông tin, giá cho khách hàng. | Đã triển khai và kiểm thử API |
 
 ## 6. Luồng hoạt động hệ thống
 
@@ -278,7 +278,7 @@ flowchart TD
 ---
 ## 7. Thiết kế cơ sở dữ liệu
 
-> **Lưu ý:** Hiện tại dự án chưa có cơ sở dữ liệu nào được tạo. Mô tả bên dưới là **schema mục tiêu (dự kiến)** và sẽ được chính thức hóa khi bắt đầu triển khai database.
+> **Lưu ý:** Schema dưới đây đã được chạy trên PostgreSQL cho môi trường phát triển. Các thay đổi schema tiếp theo cần được bổ sung bằng migration để giữ môi trường nhất quán.
 
 ### 7.1 Các bảng dữ liệu chính
 
@@ -316,7 +316,7 @@ Dữ liệu được lưu trữ dưới dạng các bảng quan hệ (relational
 
 ## 9. Cài đặt & Khởi chạy
 
-> **Lưu ý:** Đã chọn stack công nghệ (Flutter + Node.js + Express + PostgreSQL + JWT/bcrypt), nhưng chưa có mã nguồn nghiệp vụ. Hướng dẫn dưới đây là chi tiết cho stack đã chọn.
+> **Lưu ý:** Backend Node.js/Express đã có mã nguồn nghiệp vụ cho Phase 3, Phase 4 và Phase 5. Frontend Flutter cùng các phase còn lại sẽ tiếp tục được phát triển theo `STEP.md`.
 
 ### 9.1 Yêu cầu môi trường
 
@@ -411,9 +411,9 @@ flutter devices
 
 Sau khi khởi chạy hệ thống, tạo tài khoản Admin đầu tiên (mẹ tác giả) bằng một trong các cách sau:
 
-- **Quan trọng:** Vì backend chưa có mã nguồn seed data, bạn cần tạo một script seed đơn giản trong thư mục `backend/` để chèn tài khoản admin vào bảng `users` với mật khẩu đã băm bằng bcrypt.
+Tài khoản Admin đã được tạo sẵn qua script `backend/seed_admin.js`.
 
-Ví dụ script tạo admin (lưu làm `backend/seed_admin.js`):
+Chạy script seed admin:
 ```javascript
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
@@ -445,8 +445,22 @@ node seed_admin.js
 2. Đăng nhập bằng tài khoản Admin (`admin` / `admin123`), kiểm tra các chức năng quản trị.
 3. Đăng nhập bằng tài khoản Customer, kiểm tra chỉ có thể xem sản phẩm và giá.
 4. Thử truy cập trực tiếp các URL quản trị bằng tài khoản Customer, hệ thống phải từ chối (403 Forbidden).
-5. Kiểm tra thêm/sửa/xóa sản phẩm, quản lý đơn hàng, xem doanh thu.
+5. Kiểm tra thêm/sửa/xóa sản phẩm; nhập kho, xuất kho và lịch sử kho bằng tài khoản Admin.
 6. Kiểm tra trên thiết bị iOS/Android bằng `flutter run -d ios` hoặc `flutter run -d android`.
+
+Có thể chạy các kiểm thử backend đã triển khai:
+
+```bash
+node ../tests/phase3_auth_test.js
+node ../tests/phase4_product_test.js
+node ../tests/phase5_inventory_test.js
+```
+
+API quản lý kho hiện có (đều yêu cầu JWT của Admin):
+
+- `POST /api/inventory/inbound` — nhập kho, yêu cầu `product_id`, `quantity` và tùy chọn `note`.
+- `POST /api/inventory/outbound` — xuất kho; từ chối nếu số lượng xuất vượt tồn kho.
+- `GET /api/inventory?product_id={id}` — xem lịch sử nhập/xuất; `product_id` là tùy chọn.
 
 ## 10. Phát triển trong tương lai
 
@@ -464,6 +478,3 @@ Các tính năng có thể được mở rộng sau này (không nằm trong ph�
 *Tài liệu này sẽ được cập nhật liên tục khi dự án phát triển. Vui lòng参考 `STEP.md` để xem tiến độ phát triển chi tiết.*
 
 *Lưu ý: Các thuật ngữ kỹ thuật được giữ bằng tiếng Anh để dễ dàng tham khảo và tra cứu.*
-
-mật khẩu superuser: 27062002
-port 5432

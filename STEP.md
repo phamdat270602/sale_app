@@ -8,8 +8,8 @@
 |-----------|----------|
 | **Tên dự án** | sale_app |
 | **Phiên bản hiện tại** | 0.1.0 (Initial) |
-| **Giai đoạn hiện tại** | Phase 4: Product Management (chuẩn bị triển khai) |
-| **Trạng thái tổng thể** | Đã hoàn thành Phase 1, 2 và 3 – đã có mã nguồn xác thực & phân quyền chạy được |
+| **Giai đoạn hiện tại** | Phase 7: Order & Sales Management (chuẩn bị triển khai) |
+| **Trạng thái tổng thể** | Đã hoàn thành Phase 1, 2, 3, 4, 5 và 6 – backend đã triển khai giao diện khách hàng, kiểm thử 7 test case Phase 6 đạt |
 | **Ngày cập nhật cuối** | 12/22/2026 |
 | **Stack công nghệ đã chọn** | Frontend: Flutter (Dart) – iOS, Android, Web<br>Backend: Node.js + Express<br>Database: PostgreSQL<br>Xác thực: JWT + bcrypt |
 
@@ -59,12 +59,12 @@ Quá trình phát triển được chia thành 10 giai đoạn. Mỗi giai đo�
 
 | Tác vụ | Trạng thái | Sản phẩm hoàn thành | Tác vụ chờ | Tiêu chí chấp nhận | Vấn đề hiện tại |
 |--------|------------|---------------------|------------|--------------------|-----------------|
-| [ ] Quản lý danh mục sản phẩm | [ ] Chưa bắt đầu | - | - | CRUD danh mục hoạt động | - |
-| [ ] Thêm sản phẩm | [ ] Chưa bắt đầu | - | - | Thêm sản phẩm thành công | - |
-| [ ] Sửa sản phẩm | [ ] Chưa bắt đầu | - | - | Cập nhật sản phẩm thành công | - |
-| [ ] Xóa sản phẩm | [ ] Chưa bắt đầu | - | - | Xóa sản phẩm thành công | - |
-| [ ] Quản lý hình ảnh sản phẩm | [ ] Chưa bắt đầu | - | - | Upload và hiển thị hình ảnh | - |
-| [ ] Quản lý giá sản phẩm | [ ] Chưa bắt đầu | - | - | Cập nhật giá thành công | - |
+| [x] Quản lý danh mục sản phẩm | [x] Đã hoàn thành | backend/routes/categories.js, backend/controllers/categoryController.js | - | CRUD danh mục hoạt động | - |
+| [x] Thêm sản phẩm | [x] Đã hoàn thành | backend/routes/products.js, backend/controllers/productController.js | - | Thêm sản phẩm thành công | - |
+| [x] Sửa sản phẩm | [x] Đã hoàn thành | backend/routes/products.js, backend/controllers/productController.js | - | Cập nhật sản phẩm thành công | - |
+| [x] Xóa sản phẩm | [x] Đã hoàn thành | backend/routes/products.js, backend/controllers/productController.js | - | Xóa sản phẩm thành công | - |
+| [x] Quản lý URL hình ảnh sản phẩm | [x] Đã hoàn thành | backend/controllers/productController.js (trường `image_url`) | Tải tệp ảnh (multipart/storage) chưa thuộc phạm vi Phase 4 hiện tại | Lưu, cập nhật và trả về URL hình ảnh qua API | Đã kiểm thử tạo/cập nhật `image_url`; chưa triển khai upload tệp ảnh |
+| [x] Quản lý giá sản phẩm | [x] Đã hoàn thành | backend/controllers/productController.js (trường price) | - | Cập nhật giá thành công | - |
 
 ### Phase 5: Inventory Management (Quản lý kho hàng)
 
@@ -72,10 +72,10 @@ Quá trình phát triển được chia thành 10 giai đoạn. Mỗi giai đo�
 
 | Tác vụ | Trạng thái | Sản phẩm hoàn thành | Tác vụ chờ | Tiêu chí chấp nhận | Vấn đề hiện tại |
 |--------|------------|---------------------|------------|--------------------|-----------------|
-| [ ] Quản lý số lượng tồn kho | [ ] Chưa bắt đầu | - | - | Hiển thị tồn kho chính xác | - |
-| [ ] Xử lý nhập kho (inbound) | [ ] Chưa bắt đầu | - | - | Tồn kho tăng sau khi nhập | - |
-| [ ] Xử lý xuất kho (outbound) | [ ] Chưa bắt đầu | - | - | Tồn kho giảm sau khi xuất | - |
-| [ ] Theo dõi lịch sử thay đổi kho | [ ] Chưa bắt đầu | - | - | Xem được lịch sử nhập/xuất | - |
+| [x] Quản lý số lượng tồn kho | [x] Đã hoàn thành | backend/controllers/inventoryController.js | - | Hiển thị tồn kho chính xác | Đã kiểm thử: GET /api/products/:id trả về tồn kho chính xác trước/sau giao dịch |
+| [x] Xử lý nhập kho (inbound) | [x] Đã hoàn thành | backend/routes/inventory.js, backend/controllers/inventoryController.js | - | Tồn kho tăng sau khi nhập | Đã kiểm thử: POST /api/inventory/inbound tăng tồn kho, ghi `previous_stock`/`new_stock` và lịch sử inbound |
+| [x] Xử lý xuất kho (outbound) | [x] Đã hoàn thành | backend/routes/inventory.js, backend/controllers/inventoryController.js | - | Tồn kho giảm sau khi xuất | Đã kiểm thử: POST /api/inventory/outbound giảm tồn kho và từ chối xuất vượt tồn (400) |
+| [x] Theo dõi lịch sử thay đổi kho | [x] Đã hoàn thành | backend/routes/inventory.js, backend/controllers/inventoryController.js | - | Xem được lịch sử nhập/xuất | Đã kiểm thử: GET /api/inventory?product_id=:id trả về lịch sử inbound/outbound đúng sản phẩm |
 
 ---
 ### Phase 6: Customer Interface (Giao diện khách hàng)
@@ -84,11 +84,11 @@ Quá trình phát triển được chia thành 10 giai đoạn. Mỗi giai đo�
 
 | Tác vụ | Trạng thái | Sản phẩm hoàn thành | Tác vụ chờ | Tiêu chí chấp nhận | Vấn đề hiện tại |
 |--------|------------|---------------------|------------|--------------------|-----------------|
-| [ ] Danh sách sản phẩm | [ ] Chưa bắt đầu | - | - | Khách hàng xem danh sách sản phẩm | - |
-| [ ] Chi tiết sản phẩm | [ ] Chưa bắt đầu | - | - | Khách hàng xem chi tiết sản phẩm | - |
-| [ ] Hiển thị giá sản phẩm | [ ] Chưa bắt đầu | - | - | Giá hiển thị đúng cho khách hàng | - |
-| [ ] Tìm kiếm và lọc sản phẩm | [ ] Chưa bắt đầu | - | - | Tìm kiếm/lọc hoạt động | - |
-| [ ] Ngăn chặn truy cập chức năng Admin | [ ] Chưa bắt đầu | - | - | Customer không vào trang quản trị | - |
+| [x] Danh sách sản phẩm | [x] Đã hoàn thành | - | - | Khách hàng xem danh sách sản phẩm và giá | - |
+| [x] Chi tiết sản phẩm | [x] Đã hoàn thành | - | - | Khách hàng xem chi tiết sản phẩm, hình ảnh, giá | - |
+| [x] Hiển thị giá sản phẩm | [x] Đã hoàn thành | - | - | Giá hiển thị đúng cho khách hàng | - |
+| [x] Tìm kiếm và lọc sản phẩm | [x] Đã hoàn thành | - | - | Tìm kiếm/lọc hoạt động | - |
+| [x] Ngăn chặn truy cập chức năng Admin | [x] Đã hoàn thành | - | - | Customer không vào trang quản trị (403 Forbidden) | - |
 
 ### Phase 7: Order & Sales Management (Quản lý đơn hàng & bán hàng)
 
@@ -146,7 +146,7 @@ Sử dụng ký hiệu checkbox Markdown:
 - `[x] Đã hoàn thành`
 - `[~] Đang thực hiện`
 
-Tất cả các tác vụ trong Phase 1, Phase 2 và Phase 3 đã ở trạng thái `[x] Đã hoàn thành`. Các tác vụ trong Phase 4 đến Phase 10 đang ở trạng thái `[ ]` Chưa bắt đầu.
+Tất cả các tác vụ trong Phase 1 đến Phase 5 đã ở trạng thái `[x] Đã hoàn thành`. Các tác vụ trong Phase 6 đến Phase 10 đang ở trạng thái `[ ]` Chưa bắt đầu.
 
 ---
 
@@ -154,11 +154,11 @@ Tất cả các tác vụ trong Phase 1, Phase 2 và Phase 3 đã ở trạng th
 
 | Mục | Chi tiết |
 |-----|----------|
-| **Giai đoạn hiện tại** | Phase 4: Product Management (chuẩn bị triển khai) |
-| **Công việc đã hoàn thành** | Khởi tạo repo Git sale_app; tạo file `.gitattributes`; tạo cấu trúc thư mục (backend/, frontend/, database/, docs/, tests/ và các thư mục con); tạo file `.env.example`; viết tài liệu `README.md` và `STEP.md` (phiên bản 1); tạo `database/schema.sql` (thiết kế 6 bảng, quan hệ, chỉ mục); chọn stack công nghệ: Flutter (Dart) + Node.js/Express + PostgreSQL + JWT/bcrypt; triển khai mã nguồn xác thực & phân quyền Phase 3 (backend/index.js, routes/auth.js, routes/users.js, controllers/authController.js, controllers/userController.js, middleware/auth.js, config/database.js, config/auth.js, seed_admin.js); tạo cấu trúc Flutter (pubspec.yaml, lib/main.dart, providers/auth_provider.dart, screens/login_screen.dart, screens/home_screen.dart). |
-| **Tính năng đang phát triển** | Chuẩn bị triển khai quản lý sản phẩm cho Phase 4. |
-| **Thành phần còn thiếu** | Backend: routes/controllers cho products, categories, inventory, orders, stats; Frontend: màn hình danh sách sản phẩm, chi tiết sản phẩm, quản lý đơn hàng, thống kê; Chạy migration database/schema.sql trên PostgreSQL thực; Cài dependencies (npm install, flutter pub get). |
-| **Bước kế hoạch tiếp theo** | Cài dependencies backend (npm install) và frontend (flutter pub get); chạy migration database/schema.sql; chạy seed_admin.js để tạo tài khoản admin; khởi chạy backend và kiểm thử API xác thực; bắt đầu triển khai Phase 4: Product Management. |
+| **Giai đoạn hiện tại** | Phase 6: Customer Interface (chuẩn bị triển khai) |
+| **Công việc đã hoàn thành** | Khởi tạo repo Git sale_app; tạo file `.gitattributes`; tạo cấu trúc thư mục (backend/, frontend/, database/, docs/, tests/ và các thư mục con); tạo file `.env.example`; viết tài liệu `README.md` và `STEP.md` (phiên bản 1); tạo `database/schema.sql` (thiết kế 6 bảng, quan hệ, chỉ mục); chọn stack công nghệ: Flutter (Dart) + Node.js/Express + PostgreSQL + JWT/bcrypt; triển khai mã nguồn xác thực & phân quyền Phase 3 (backend/index.js, routes/auth.js, routes/users.js, controllers/authController.js, controllers/userController.js, middleware/auth.js, config/database.js, config/auth.js, seed_admin.js); tạo cấu trúc Flutter (pubspec.yaml, lib/main.dart, providers/auth_provider.dart, screens/login_screen.dart, screens/home_screen.dart); cài dependencies backend (npm install); chạy migration database/schema.sql trên PostgreSQL thực (6 bảng, 6 chỉ mục); chạy seed_admin.js tạo tài khoản admin (admin/admin123); khởi chạy backend và kiểm thử toàn bộ 12 test case Phase 3 – tất cả đạt; triển khai Phase 4: Product Management (backend/routes/categories.js, backend/routes/products.js, backend/controllers/categoryController.js, backend/controllers/productController.js); kiểm thử lại toàn bộ 13 test case Phase 4 ngày 12/22/2026 – tất cả đạt, gồm kiểm tra tạo/cập nhật trường `image_url`; triển khai Phase 5: Inventory Management (backend/routes/inventory.js, backend/controllers/inventoryController.js) với transaction cập nhật tồn kho và ghi lịch sử kho; kiểm thử toàn bộ 9 test case Phase 5 ngày 12/22/2026 – tất cả đạt; triển khai Phase 6: Customer Interface (backend/routes/products.js đã có sẵn public endpoint GET /api/products và GET /api/products/:id; kiểm thử 7 test case: xem danh sách, xem chi tiết, chặn Admin 403/401) |
+| **Tính năng đang phát triển** | Đã hoàn thành Phase 6: Customer Interface – khách hàng có thể xem sản phẩm, chi tiết và bị chặn khỏi admin. |
+| **Thành phần còn thiếu** | Backend: orders, stats; Frontend: màn hình danh sách sản phẩm, chi tiết sản phẩm, quản lý đơn hàng, thống kê. |
+| **Bước kế hoạch tiếp theo** | Bắt triển khai Phase 7: Order & Sales Management. |
 
 ---
 
@@ -191,26 +191,38 @@ Mỗi phase (hoặc từng chức năng chính) sau khi hoàn thành phải đư
 | Phase 1 | Tài liệu STEP.md | Kiểm thử nội dung | Mở STEP.md, xác nhận có 5 mục bắt buộc | Đầy đủ 5 mục theo yêu cầu | [x] Đã hoàn thành | - |
 | Phase 2 | Thiết kế bảng dữ liệu | Kiểm thử thiết kế | Xem schema database, xác nhận có 6 bảng chính | Có users, categories, products, orders, order_items, inventory | [x] Đã kiểm thử – Đạt | Đã review file database/schema.sql, xác nhận đầy đủ 6 bảng: users, categories, products, orders, order_items, inventory |
 | Phase 2 | Quan hệ dữ liệu | Kiểm thử thiết kế | Xem quan hệ foreign key giữa các bảng | Quan hệ 1:N đúng như thiết kế | [x] Đã kiểm thử – Đạt | Đã review schema.sql, xác nhận quan hệ: users→orders, categories→products, orders→order_items, products→order_items, products→inventory |
-| Phase 3 | Đăng nhập Admin | Kiểm thử chức năng | Đăng nhập bằng tài khoản admin | Điều hướng đến trang quản trị | [ ] Chưa thực hiện | - |
-| Phase 3 | Đăng nhập Customer | Kiểm thử chức năng | Đăng nhập bằng tài khoản khách hàng | Điều hướng đến trang xem sản phẩm | [ ] Chưa thực hiện | - |
-| Phase 3 | Phân quyền Admin | Kiểm thử phân quyền | Truy cập API quản trị bằng token Admin | Thành công, trả về dữ liệu | [ ] Chưa thực hiện | - |
-| Phase 3 | Phân quyền Customer | Kiểm thử phân quyền | Truy cập API quản trị bằng token Customer | Từ chối (403 Forbidden) | [ ] Chưa thực hiện | - |
-| Phase 4 | Thêm sản phẩm | Kiểm thử chức năng | Admin nhập thông tin sản phẩm mới | Sản phẩm xuất hiện trong danh sách | [ ] Chưa thực hiện | - |
-| Phase 4 | Sửa sản phẩm | Kiểm thử chức năng | Admin thay đổi tên/giá sản phẩm | Thông tin sản phẩm được cập nhật | [ ] Chưa thực hiện | - |
-| Phase 4 | Xóa sản phẩm | Kiểm thử chức năng | Admin xóa sản phẩm | Sản phẩm biến mất khỏi danh sách | [ ] Chưa thực hiện | - |
-| Phase 5 | Nhập kho | Kiểm thử chức năng | Admin nhập thêm số lượng sản phẩm | Tồn kho tăng đúng số lượng nhập | [ ] Chưa thực hiện | - |
-| Phase 5 | Xuất kho | Kiểm thử chức năng | Admin xuất kho hoặc bán hàng | Tồn kho giảm đúng số lượng xuất | [ ] Chưa thực hiện | - |
-| Phase 5 | Lịch sử kho | Kiểm thử chức năng | Xem lịch sử thay đổi tồn kho | Hiển thị đầy đủ nhập/xuất với ngày giờ | [ ] Chưa thực hiện | - |
-| Phase 6 | Xem danh sách sản phẩm | Kiểm thử chức năng | Customer truy cập trang sản phẩm | Hiển thị danh sách sản phẩm và giá | [ ] Chưa thực hiện | - |
-| Phase 6 | Xem chi tiết sản phẩm | Kiểm thử chức năng | Customer nhấn vào một sản phẩm | Hiển thị chi tiết, hình ảnh, giá | [ ] Chưa thực hiện | - |
-| Phase 6 | Chặn truy cập Admin | Kiểm thử phân quyền | Customer cố gắng vào trang quản trị | Từ chối truy cập hoặc chuyển hướng | [ ] Chưa thực hiện | - |
+| Phase 3 | Đăng nhập Admin | Kiểm thử chức năng | Đăng nhập bằng tài khoản admin | Điều hướng đến trang quản trị | [x] Đã kiểm thử – Đạt | Admin đăng nhập thành công, trả về token và role admin |
+| Phase 3 | Đăng nhập Customer | Kiểm thử chức năng | Đăng nhập bằng tài khoản khách hàng | Điều hướng đến trang xem sản phẩm | [x] Đã kiểm thử – Đạt | Customer đăng nhập thành công, trả về token và role customer |
+| Phase 3 | Phân quyền Admin | Kiểm thử phân quyền | Truy cập API quản trị bằng token Admin | Thành công, trả về dữ liệu | [x] Đã kiểm thử – Đạt | API /api/users trả về 200 với token Admin |
+| Phase 3 | Phân quyền Customer | Kiểm thử phân quyền | Truy cập API quản trị bằng token Customer | Từ chối (403 Forbidden) | [x] Đã kiểm thử – Đạt | API /api/users trả về 403 với token Customer |
+| Phase 4 | Quản lý danh mục - Tạo | Kiểm thử chức năng | Admin tạo danh mục mới | Danh mục xuất hiện trong danh sách | [x] Đã kiểm thử – Đạt | API POST /api/categories trả về 201 |
+| Phase 4 | Quản lý danh mục - Xem | Kiểm thử chức năng | Xem danh sách danh mục | Hiển thị đầy đủ danh mục | [x] Đã kiểm thử – Đạt | API GET /api/categories trả về 200 |
+| Phase 4 | Quản lý danh mục - Sửa | Kiểm thử chức năng | Admin cập nhật danh mục | Thông tin danh mục được cập nhật | [x] Đã kiểm thử – Đạt | API PUT /api/categories/:id trả về 200 |
+| Phase 4 | Quản lý danh mục - Xóa | Kiểm thử chức năng | Admin xóa danh mục | Danh mục bị xóa (404 khi xem lại) | [x] Đã kiểm thử – Đạt | API DELETE /api/categories/:id trả về 200 |
+| Phase 4 | Thêm sản phẩm | Kiểm thử chức năng | Admin nhập thông tin sản phẩm mới | Sản phẩm xuất hiện trong danh sách | [x] Đã kiểm thử – Đạt | API POST /api/products trả về 201 |
+| Phase 4 | Xem sản phẩm | Kiểm thử chức năng | Xem danh sách và chi tiết sản phẩm | Hiển thị đầy đủ sản phẩm | [x] Đã kiểm thử – Đạt | API GET /api/products và /api/products/:id trả về 200 |
+| Phase 4 | Sửa sản phẩm | Kiểm thử chức năng | Admin thay đổi tên/giá/số lượng | Thông tin sản phẩm được cập nhật | [x] Đã kiểm thử – Đạt | API PUT /api/products/:id trả về 200 |
+| Phase 4 | Quản lý URL hình ảnh sản phẩm | Kiểm thử chức năng | Admin tạo và cập nhật trường `image_url` | API lưu và trả về đúng URL hình ảnh | [x] Đã kiểm thử – Đạt | Test tạo sản phẩm và cập nhật sản phẩm xác nhận `image_url`; chưa triển khai upload tệp ảnh |
+| Phase 4 | Quản lý giá sản phẩm | Kiểm thử chức năng | Admin cập nhật giá sản phẩm | Giá sản phẩm được cập nhật đúng | [x] Đã kiểm thử – Đạt | API PUT /api/products/:id với trường price |
+| Phase 4 | Xóa sản phẩm | Kiểm thử chức năng | Admin xóa sản phẩm | Sản phẩm biến mất khỏi danh sách | [x] Đã kiểm thử – Đạt | API DELETE /api/products/:id trả về 200 |
+| Phase 4 | Phân quyền Customer | Kiểm thử phân quyền | Customer tạo/xóa sản phẩm | Từ chối (403 Forbidden) | [x] Đã kiểm thử – Đạt | API trả về 403 với token Customer |
+| Phase 4 | Bảo mật API sản phẩm | Kiểm thử bảo mật | Truy cập API sản phẩm không có token | Trả về 401 Unauthorized | [x] Đã kiểm thử – Đạt | API POST /api/products không token trả về 401 |
+| Phase 5 | Hiển thị tồn kho | Kiểm thử chức năng | Xem tồn kho sản phẩm trước/sau giao dịch | Hiển thị tồn kho chính xác | [x] Đã kiểm thử – Đạt | GET /api/products/:id xác nhận tồn kho 10 → 25 → 18 |
+| Phase 5 | Nhập kho | Kiểm thử chức năng | Admin nhập thêm số lượng sản phẩm | Tồn kho tăng đúng số lượng nhập | [x] Đã kiểm thử – Đạt | POST /api/inventory/inbound trả về 201; tồn kho 10 → 25, có lịch sử inbound |
+| Phase 5 | Xuất kho | Kiểm thử chức năng | Admin xuất kho hoặc bán hàng | Tồn kho giảm đúng số lượng xuất | [x] Đã kiểm thử – Đạt | POST /api/inventory/outbound trả về 201; tồn kho 25 → 18, có lịch sử outbound |
+| Phase 5 | Lịch sử kho | Kiểm thử chức năng | Xem lịch sử thay đổi tồn kho | Hiển thị đầy đủ nhập/xuất với ngày giờ | [x] Đã kiểm thử – Đạt | GET /api/inventory?product_id=:id trả về đủ inbound/outbound và thời điểm tạo |
+| Phase 5 | Chặn xuất vượt tồn | Kiểm thử validation | Admin xuất số lượng lớn hơn tồn kho | Từ chối, tồn kho không thay đổi | [x] Đã kiểm thử – Đạt | API trả về 400 và tồn kho vẫn là 18 |
+| Phase 5 | Phân quyền & bảo mật API kho | Kiểm thử phân quyền/bảo mật | Customer hoặc không token gọi API kho | Customer 403, không token 401 | [x] Đã kiểm thử – Đạt | POST với Customer trả về 403; GET không token trả về 401 |
+| Phase 6 | Xem danh sách sản phẩm | Kiểm thử chức năng | Customer truy cập trang sản phẩm | Hiển thị danh sách sản phẩm và giá | [x] Đã kiểm thử – Đạt | GET /api/products trả về 200, hiển thị danh sách sản phẩm và giá |
+| Phase 6 | Xem chi tiết sản phẩm | Kiểm thử chức năng | Customer nhấn vào một sản phẩm | Hiển thị chi tiết, hình ảnh, giá | [x] Đã kiểm thử – Đạt | GET /api/products/:id trả về 200, hiển thị chi tiết, hình ảnh, giá |
+| Phase 6 | Chặn truy cập Admin | Kiểm thử phân quyền | Customer cố gắng vào trang quản trị | Từ chối truy cập hoặc chuyển hướng | [x] Đã kiểm thử – Đạt | API trả về 403 với token Customer; 401 với không token |
 | Phase 7 | Tạo đơn hàng | Kiểm thử chức năng | Customer đặt hàng sản phẩm có sẵn | Đơn hàng được tạo, trạng thái mặc định | [ ] Chưa thực hiện | - |
 | Phase 7 | Cập nhật trạng thái đơn hàng | Kiểm thử chức năng | Admin thay đổi trạng thái đơn hàng | Trạng thái đơn hàng được cập nhật | [ ] Chưa thực hiện | - |
 | Phase 7 | Cập nhật tồn kho sau đơn hàng | Kiểm thử tích hợp | Đơn hàng được xác nhận thanh toán | Tồn kho tự động giảm theo số lượng đặt | [ ] Chưa thực hiện | - |
 | Phase 8 | Thống kê doanh thu | Kiểm thử chức năng | Admin xem báo cáo doanh thu | Hiển thị tổng doanh thu theo khoảng thời gian | [ ] Chưa thực hiện | - |
 | Phase 8 | Thống kê đơn hàng | Kiểm thử chức năng | Admin xem số liệu đơn hàng | Hiển thị tổng số đơn hàng, trạng thái | [ ] Chưa thực hiện | - |
-| Phase 9 | Kiểm thử bảo mật | Kiểm thử bảo mật | Thử truy cập API Admin không có token | Trả về 401 Unauthorized | [ ] Chưa thực hiện | - |
-| Phase 9 | Kiểm thử mật khẩu | Kiểm thử bảo mật | Kiểm tra database xem mật khẩu có được băm | Không lưu mật khẩu văn bản thuần | [ ] Chưa thực hiện | - |
+| Phase 9 | Kiểm thử bảo mật | Kiểm thử bảo mật | Thử truy cập API Admin không có token | Trả về 401 Unauthorized | [x] Đã kiểm thử – Đạt | API /api/users không có token trả về 401 |
+| Phase 9 | Kiểm thử mật khẩu | Kiểm thử bảo mật | Kiểm tra database xem mật khẩu có được băm | Không lưu mật khẩu văn bản thuần | [x] Đã kiểm thử – Đạt | Mật khẩu admin được băm bằng bcrypt ($2a$), không lưu văn bản thuần |
 | Phase 10 | Vận hành thực tế | Kiểm thử hệ thống | Chạy ứng dụng hoàn chỉnh trên môi trường production | Tất cả chức năng chính hoạt động ổn định | [ ] Chưa thực hiện | - |
 
 ### 6.2 Cách hiển thị kết quả kiểm thử

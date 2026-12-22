@@ -1,0 +1,44 @@
+error: update or delete on table "products" violates foreign key constraint "inventory_product_id_fkey" on table "inventory"
+    at C:\Users\PC\Documents\GitHub\sale_app\backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async deleteProduct (C:\Users\PC\Documents\GitHub\sale_app\backend\controllers\productController.js:143:20) {
+  length: 290,
+  severity: 'ERROR',
+  code: '23503',
+  detail: 'Key (id)=(5) is still referenced from table "inventory".',
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'inventory',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'inventory_product_id_fkey',
+  file: 'ri_triggers.c',
+  line: '2679',
+  routine: 'ri_ReportViolation'
+}
+error: update or delete on table "categories" violates foreign key constraint "products_category_id_fkey" on table "products"
+    at C:\Users\PC\Documents\GitHub\sale_app\backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async deleteCategory (C:\Users\PC\Documents\GitHub\sale_app\backend\controllers\categoryController.js:107:20) {
+  length: 289,
+  severity: 'ERROR',
+  code: '23503',
+  detail: 'Key (id)=(9) is still referenced from table "products".',
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'products',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'products_category_id_fkey',
+  file: 'ri_triggers.c',
+  line: '2679',
+  routine: 'ri_ReportViolation'
+}
